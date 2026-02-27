@@ -1,0 +1,2878 @@
+<!DOCTYPE HTML>
+<title>Programming Prompts | Industry-Grade</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #6366f1;
+  --primary-light: #818cf8;
+  --primary-dark: #4f46e5;
+  --primary-glow: rgba(99, 102, 241, 0.4);
+  --secondary: #ec4899;
+  --secondary-light: #f472b6;
+  --accent: #06b6d4;
+  --accent-light: #22d3ee;
+  --success: #10b981;
+  --success-light: #34d399;
+  --warning: #f59e0b;
+  --error: #ef4444;
+  --text-dark: #1e293b;
+  --text-medium: #475569;
+  --text-light: #64748b;
+  --text-muted: #94a3b8;
+  --bg-white: #ffffff;
+  --bg-light: #f8fafc;
+  --bg-lighter: #f1f5f9;
+  --bg-card: #ffffff;
+  --border: #e2e8f0;
+  --border-light: #f1f5f9;
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+  --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
+  --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -4px rgba(0,0,0,0.06);
+  --shadow-xl: 0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.08);
+  --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,0.15);
+  --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.15);
+  --shadow-glow-lg: 0 0 60px rgba(99, 102, 241, 0.2);
+  --radius-xs: 6px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-2xl: 32px;
+  --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-bounce: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*::selection {
+  background: var(--primary);
+  color: white;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+body {
+  font-family: 'Inter var', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-feature-settings: 'cv02','cv03','cv04','cv11';
+  line-height: 1.7;
+  letter-spacing: -0.015em;
+}
+
+
+
+/* ===== BACKGROUND SYSTEM ===== */
+.bg-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -3;
+  overflow: hidden;
+}
+
+.bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.95) saturate(1.1);
+  transform: scale(1.05);
+  animation: bgZoom 30s ease-in-out infinite alternate;
+}
+
+@keyframes bgZoom {
+  0% { transform: scale(1.05); }
+  100% { transform: scale(1.1); }
+}
+
+.bg-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: 
+    linear-gradient(135deg, 
+      rgba(255,255,255,0.97) 0%, 
+      rgba(248,250,252,0.95) 25%,
+      rgba(241,245,249,0.93) 50%,
+      rgba(248,250,252,0.95) 75%,
+      rgba(255,255,255,0.97) 100%
+    );
+}
+
+/* Animated Gradient Mesh */
+.bg-gradient-mesh {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  animation: orbFloat 20s ease-in-out infinite;
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(99,102,241,0.15) 0%, transparent 70%);
+  top: -200px;
+  right: -100px;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, rgba(236,72,153,0.12) 0%, transparent 70%);
+  bottom: -150px;
+  left: -100px;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(6,182,212,0.1) 0%, transparent 70%);
+  top: 40%;
+  left: 30%;
+  animation-delay: -10s;
+}
+
+.orb-4 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, rgba(16,185,129,0.1) 0%, transparent 70%);
+  top: 20%;
+  right: 20%;
+  animation-delay: -15s;
+}
+
+@keyframes orbFloat {
+  0%, 100% { 
+    transform: translate(0, 0) scale(1); 
+    opacity: 0.7;
+  }
+  25% { 
+    transform: translate(50px, -30px) scale(1.1); 
+    opacity: 0.8;
+  }
+  50% { 
+    transform: translate(-30px, 50px) scale(0.95); 
+    opacity: 0.6;
+  }
+  75% { 
+    transform: translate(-50px, -20px) scale(1.05); 
+    opacity: 0.75;
+  }
+}
+
+/* Floating Particles */
+.particles {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 50%;
+  opacity: 0.3;
+  animation: particleFloat 15s ease-in-out infinite;
+}
+
+.particle:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 20s; }
+.particle:nth-child(2) { left: 20%; animation-delay: -2s; animation-duration: 18s; }
+.particle:nth-child(3) { left: 30%; animation-delay: -4s; animation-duration: 22s; }
+.particle:nth-child(4) { left: 40%; animation-delay: -6s; animation-duration: 19s; }
+.particle:nth-child(5) { left: 50%; animation-delay: -8s; animation-duration: 21s; }
+.particle:nth-child(6) { left: 60%; animation-delay: -10s; animation-duration: 17s; }
+.particle:nth-child(7) { left: 70%; animation-delay: -12s; animation-duration: 23s; }
+.particle:nth-child(8) { left: 80%; animation-delay: -14s; animation-duration: 16s; }
+.particle:nth-child(9) { left: 90%; animation-delay: -16s; animation-duration: 24s; }
+.particle:nth-child(10) { left: 95%; animation-delay: -18s; animation-duration: 20s; }
+
+@keyframes particleFloat {
+  0%, 100% {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.3;
+  }
+  90% {
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-100px) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Grid Pattern Overlay */
+.grid-pattern {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  background-image: 
+    linear-gradient(rgba(99,102,241,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99,102,241,0.03) 1px, transparent 1px);
+  background-size: 50px 50px;
+  mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  padding: 0.875rem 2rem;
+  transition: var(--transition);
+}
+
+.header.scrolled {
+  background: rgba(255,255,255,0.95);
+  box-shadow: var(--shadow-lg), 0 0 40px rgba(99,102,241,0.05);
+  padding: 0.75rem 2rem;
+}
+
+.header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  text-decoration: none;
+  color: var(--text-dark);
+  cursor: pointer;
+}
+
+.logo-icon {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 1.1rem;
+  box-shadow: var(--shadow-md), 0 0 20px rgba(99,102,241,0.3);
+  transition: var(--transition-bounce);
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-icon::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent,
+    rgba(255,255,255,0.3),
+    transparent
+  );
+  transform: rotate(45deg);
+  animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0%, 100% { transform: translateX(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) rotate(45deg); }
+}
+
+.logo:hover .logo-icon {
+  transform: rotate(-10deg) scale(1.1);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(99,102,241,0.4);
+}
+
+.logo-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.4rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.5px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: var(--text-medium);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  position: relative;
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-sm);
+}
+
+.nav-link::before {
+  content: '';
+  position: absolute;
+  bottom: 0.4rem;
+  left: 1rem;
+  right: 1rem;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transform: scaleX(0);
+  transition: var(--transition);
+  border-radius: 1px;
+}
+
+.nav-link:hover {
+  color: var(--primary);
+  background: rgba(99,102,241,0.05);
+}
+
+.nav-link:hover::before {
+  transform: scaleX(1);
+}
+
+.nav-btn {
+  padding: 0.7rem 1.6rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md), 0 0 20px rgba(99,102,241,0.2);
+  position: relative;
+  overflow: hidden;
+  margin-left: 0.5rem;
+}
+
+.nav-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: var(--transition);
+}
+
+.nav-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(99,102,241,0.3);
+}
+
+.nav-btn:hover::before {
+  left: 100%;
+}
+
+.nav-btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile Menu */
+.mobile-menu-btn {
+  display: none;
+  background: none;
+  border: 2px solid var(--border);
+  font-size: 1.3rem;
+  cursor: pointer;
+  color: var(--text-dark);
+  padding: 0.5rem;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.mobile-menu-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: rgba(99,102,241,0.05);
+}
+
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 80px;
+  left: 0;
+  right: 0;
+  background: rgba(255,255,255,0.98);
+  backdrop-filter: blur(20px);
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  box-shadow: var(--shadow-xl);
+  z-index: 999;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.mobile-nav.active {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.mobile-nav-link {
+  display: block;
+  padding: 1rem;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.mobile-nav-link:hover {
+  background: rgba(99,102,241,0.1);
+  color: var(--primary);
+}
+
+/* ===== MAIN CONTAINER ===== */
+.container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 3rem 2rem;
+}
+
+/* ===== HERO SECTION ===== */
+.hero {
+  text-align: center;
+  padding: 5rem 0;
+  position: relative;
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(236,72,153,0.08));
+  border: 1px solid rgba(99,102,241,0.2);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 2rem;
+  animation: badgePulse 2s ease-in-out infinite;
+  box-shadow: 0 0 20px rgba(99,102,241,0.1);
+}
+
+@keyframes badgePulse {
+  0%, 100% { 
+    box-shadow: 0 0 20px rgba(99,102,241,0.1);
+    transform: scale(1);
+  }
+  50% { 
+    box-shadow: 0 0 30px rgba(99,102,241,0.2);
+    transform: scale(1.02);
+  }
+}
+
+.hero-badge-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--success);
+  border-radius: 50%;
+  animation: blink 1.5s ease-in-out infinite;
+  box-shadow: 0 0 10px var(--success);
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.5; transform: scale(0.8); }
+}
+
+.hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  letter-spacing: -2px;
+  background: linear-gradient(
+    135deg, 
+    var(--text-dark) 0%, 
+    var(--primary) 40%, 
+    var(--secondary) 70%,
+    var(--accent) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 300% 300%;
+  animation: gradientFlow 8s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero p {
+  font-size: 1.25rem;
+  color: var(--text-light);
+  max-width: 700px;
+  margin: 0 auto 3rem;
+  line-height: 1.8;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 4rem;
+}
+
+.btn-primary {
+  padding: 1rem 2.5rem;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: white;
+  border: none;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-lg), 0 0 30px rgba(99,102,241,0.3);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(99,102,241,0.4);
+}
+
+.btn-secondary {
+  padding: 1rem 2.5rem;
+  background: var(--bg-white);
+  color: var(--text-dark);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 4rem;
+  flex-wrap: wrap;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.8);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+  min-width: 140px;
+}
+
+.stat-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--primary-light);
+}
+
+.stat-number {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.stat-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  margin-top: 0.25rem;
+}
+
+/* ===== SECTION STYLES ===== */
+.section {
+  margin: 5rem 0;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.section-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.section-icon::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent, rgba(255,255,255,0.2), transparent);
+  animation: iconShine 3s ease-in-out infinite;
+}
+
+@keyframes iconShine {
+  0%, 100% { transform: translateX(-100%) rotate(45deg); }
+  50% { transform: translateX(100%) rotate(45deg); }
+}
+
+.section-icon.backend {
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  color: white;
+}
+
+.section-icon.frontend {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: white;
+}
+
+.section-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  letter-spacing: -0.5px;
+}
+
+.section-subtitle {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+/* ===== TECH BUTTON GRID ===== */
+.btn-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.25rem;
+}
+
+.tech-btn {
+  position: relative;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-xl);
+  cursor: pointer;
+  transition: var(--transition);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  overflow: hidden;
+  text-align: left;
+}
+
+.tech-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, transparent, rgba(99,102,241,0.03));
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.tech-btn::after {
+  content: '→';
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%) translateX(-10px);
+  opacity: 0;
+  font-size: 1.2rem;
+  color: var(--primary);
+  transition: var(--transition);
+}
+
+.tech-btn:hover {
+  border-color: var(--primary);
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(99,102,241,0.1);
+}
+
+.tech-btn:hover::before {
+  opacity: 1;
+}
+
+.tech-btn:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.tech-btn:active {
+  transform: translateY(-3px) scale(1.01);
+}
+
+.tech-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  transition: var(--transition-bounce);
+  box-shadow: var(--shadow-md);
+}
+
+.tech-btn:hover .tech-icon {
+  transform: scale(1.15) rotate(-8deg);
+  box-shadow: var(--shadow-lg);
+}
+
+.tech-info {
+  flex: 1;
+}
+
+.tech-name {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-dark);
+  margin-bottom: 0.3rem;
+}
+
+.tech-count {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tech-count::before {
+  content: '📝';
+  font-size: 0.9rem;
+}
+
+/* Tech Icon Colors */
+.icon-js { 
+  background: linear-gradient(135deg, #f7df1e, #f0d000); 
+  color: #323330;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+}
+.icon-node { 
+  background: linear-gradient(135deg, #339933, #2d7d2d); 
+  color: #fff; 
+}
+.icon-python { 
+  background: linear-gradient(135deg, #3776ab, #ffd43b); 
+  color: #fff; 
+}
+.icon-java { 
+  background: linear-gradient(135deg, #ed8b00, #5382a1); 
+  color: #fff; 
+}
+.icon-go { 
+  background: linear-gradient(135deg, #00add8, #0095bb); 
+  color: #fff; 
+}
+.icon-rust { 
+  background: linear-gradient(135deg, #ce412b, #000); 
+  color: #fff; 
+}
+.icon-html { 
+  background: linear-gradient(135deg, #e34f26, #f16529); 
+  color: #fff; 
+}
+.icon-css { 
+  background: linear-gradient(135deg, #1572b6, #33a9dc); 
+  color: #fff; 
+}
+.icon-react { 
+  background: linear-gradient(135deg, #20232a, #61dafb); 
+  color: #61dafb; 
+}
+.icon-next { 
+  background: linear-gradient(135deg, #000000, #333333); 
+  color: #fff; 
+}
+.icon-ts { 
+  background: linear-gradient(135deg, #3178c6, #235a97); 
+  color: #fff; 
+}
+.icon-vue { 
+  background: linear-gradient(135deg, #42b883, #35495e); 
+  color: #fff; 
+}
+
+/* ===== PROMPTS PAGE ===== */
+.prompts-page {
+  animation: fadeInUp 0.5s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.prompts-header {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 2px solid var(--border);
+  position: relative;
+}
+
+.prompts-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+.prompts-icon {
+  width: 80px;
+  height: 80px;
+  border-radius: var(--radius-xl);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-xl), 0 0 30px rgba(99,102,241,0.2);
+  animation: iconBounce 2s ease-in-out infinite;
+}
+
+@keyframes iconBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.prompts-title-group h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 0.5rem;
+  letter-spacing: -0.5px;
+}
+
+.prompts-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: white;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  box-shadow: var(--shadow-md), 0 0 15px rgba(99,102,241,0.3);
+}
+
+.prompts-meta {
+  display: flex;
+  gap: 2rem;
+  margin-bottom: 2.5rem;
+  flex-wrap: wrap;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  padding: 0.6rem 1rem;
+  background: var(--bg-light);
+  border-radius: 999px;
+  border: 1px solid var(--border-light);
+}
+
+.meta-icon {
+  font-size: 1.1rem;
+}
+
+/* Prompt Cards */
+.prompts-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.prompt-card {
+  position: relative;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  padding-left: 5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
+  display: block;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.prompt-card::before {
+  content: attr(data-number);
+  position: absolute;
+  left: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: var(--transition-bounce);
+  box-shadow: var(--shadow-md);
+}
+
+.prompt-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(180deg, var(--primary), var(--secondary));
+  transform: scaleY(0);
+  transition: var(--transition);
+}
+
+.prompt-card:hover {
+  border-color: var(--primary);
+  transform: translateX(10px);
+  box-shadow: var(--shadow-xl), 0 0 30px rgba(99,102,241,0.1);
+}
+
+.prompt-card:hover::before {
+  transform: translateY(-50%) scale(1.15) rotate(-10deg);
+  box-shadow: var(--shadow-lg), 0 0 20px rgba(99,102,241,0.4);
+}
+
+.prompt-card:hover::after {
+  transform: scaleY(1);
+}
+
+.prompt-text {
+  font-size: 0.95rem;
+  color: var(--text-dark);
+  line-height: 1.7;
+  font-family: 'JetBrains Mono', monospace;
+  padding-right: 3rem;
+}
+
+.prompt-card .copy-icon {
+  position: absolute;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: var(--transition);
+  color: var(--primary);
+  font-size: 1.3rem;
+  background: rgba(99,102,241,0.1);
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.prompt-card:hover .copy-icon {
+  opacity: 1;
+  animation: copyBounce 0.5s ease;
+}
+
+@keyframes copyBounce {
+  0%, 100% { transform: translateY(-50%) scale(1); }
+  50% { transform: translateY(-50%) scale(1.2); }
+}
+
+/* Copy Success Animation */
+.prompt-card.copied {
+  border-color: var(--success);
+  background: linear-gradient(135deg, rgba(16,185,129,0.05), transparent);
+}
+
+.prompt-card.copied::before {
+  background: var(--success);
+}
+
+/* Back Button */
+.back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 2.2rem;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-dark);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-top: 3rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+}
+
+.back-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateX(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.back-btn .arrow {
+  transition: var(--transition);
+  font-size: 1.2rem;
+}
+
+.back-btn:hover .arrow {
+  transform: translateX(-5px);
+}
+
+/* ===== FEATURES SECTION ===== */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin: 5rem 0;
+}
+
+.feature-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 2rem;
+  text-align: center;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.feature-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, var(--primary), var(--secondary));
+  transform: scaleX(0);
+  transition: var(--transition);
+}
+
+.feature-card:hover {
+  transform: translateY(-10px);
+  box-shadow: var(--shadow-xl);
+  border-color: var(--primary-light);
+}
+
+.feature-card:hover::before {
+  transform: scaleX(1);
+}
+
+.feature-icon {
+  width: 70px;
+  height: 70px;
+  margin: 0 auto 1.5rem;
+  background: linear-gradient(135deg, rgba(99,102,241,0.1), rgba(236,72,153,0.1));
+  border-radius: var(--radius-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  transition: var(--transition-bounce);
+}
+
+.feature-card:hover .feature-icon {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.feature-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 0.75rem;
+}
+
+.feature-desc {
+  color: var(--text-light);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  margin-top: 6rem;
+  padding: 4rem 0 2rem;
+  border-top: 1px solid var(--border);
+  background: linear-gradient(180deg, transparent, rgba(248,250,252,0.5));
+}
+
+.footer-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.footer-main {
+  display: grid;
+  grid-template-columns: 2fr repeat(3, 1fr);
+  gap: 4rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand {
+  max-width: 300px;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  cursor: pointer;
+}
+
+.footer-logo-icon {
+  width: 40px;
+  height: 40px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 800;
+  font-size: 0.9rem;
+}
+
+.footer-brand p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+}
+
+.footer-column h4 {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 1.25rem;
+  font-size: 1rem;
+}
+
+.footer-link {
+  display: block;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.4rem 0;
+  transition: var(--transition);
+}
+
+.footer-link:hover {
+  color: var(--primary);
+  transform: translateX(5px);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border);
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-text {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.footer-text span {
+  color: var(--secondary);
+}
+
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.social-link {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: var(--transition);
+}
+
+.social-link:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== TOAST NOTIFICATION ===== */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  padding: 1rem 1.75rem;
+  background: var(--text-dark);
+  color: white;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-2xl);
+  transform: translateY(120px);
+  opacity: 0;
+  transition: var(--transition);
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
+}
+
+.toast.show {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.toast.success {
+  background: linear-gradient(135deg, var(--success), #059669);
+}
+
+.toast.error {
+  background: linear-gradient(135deg, var(--error), #dc2626);
+}
+
+/* ===== LOADING ===== */
+.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 5rem;
+  gap: 1.5rem;
+}
+
+.loading-spinner {
+  width: 60px;
+  height: 60px;
+  border: 4px solid var(--border);
+  border-top-color: var(--primary);
+  border-right-color: var(--secondary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* ===== SCROLL TO TOP ===== */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  left: 2rem;
+  width: 50px;
+  height: 50px;
+  background: var(--bg-card);
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: var(--text-dark);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.scroll-top.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.scroll-top:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  transform: translateY(-5px);
+}
+
+/* ===== NETWORK STATUS ===== */
+.network-status {
+  position: fixed;
+  top: 100px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-100px);
+  padding: 0.75rem 1.5rem;
+  background: var(--error);
+  color: white;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  z-index: 10000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  transition: var(--transition);
+  box-shadow: var(--shadow-xl);
+}
+
+.network-status.offline {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+.network-status.online {
+  background: var(--success);
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+  animation: slideUpFade 3s forwards;
+}
+
+@keyframes slideUpFade {
+  0%, 70% {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-50%) translateY(-100px);
+    opacity: 0;
+  }
+}
+
+/* ===== HIDDEN ===== */
+.hidden {
+  display: none !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 1024px) {
+  .footer-main {
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+  
+  .footer-brand {
+    grid-column: 1 / -1;
+    max-width: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 0.75rem 1rem;
+  }
+  
+  .nav-links {
+    display: none;
+  }
+  
+  .mobile-menu-btn {
+    display: flex;
+  }
+  
+  .container {
+    padding: 2rem 1rem;
+  }
+  
+  .hero {
+    padding: 3rem 0;
+  }
+  
+  .hero h1 {
+    letter-spacing: -1px;
+  }
+  
+  .hero-stats {
+    gap: 1rem;
+  }
+  
+  .stat-item {
+    min-width: 100px;
+    padding: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 2rem;
+  }
+  
+  .btn-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .section-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+  
+  .prompts-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 1.5rem;
+  }
+  
+  .prompts-header::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .prompts-meta {
+    justify-content: center;
+  }
+  
+  .prompt-card {
+    padding: 1.25rem;
+    padding-left: 4rem;
+    padding-right: 1.25rem;
+  }
+  
+  .prompt-card::before {
+    left: 1rem;
+    width: 35px;
+    height: 35px;
+    font-size: 0.8rem;
+  }
+  
+  .prompt-text {
+    padding-right: 0;
+    font-size: 0.9rem;
+  }
+  
+  .prompt-card .copy-icon {
+    display: none;
+  }
+  
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .toast {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+  
+  .scroll-top {
+    width: 45px;
+    height: 45px;
+    bottom: 1rem;
+    left: 1rem;
+  }
+  
+  .features {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-cta {
+    flex-direction: column;
+  }
+  
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ===== PRINT STYLES ===== */
+@media print {
+  .header, .footer, .scroll-top, .toast, .network-status, .bg-container, .bg-overlay, .bg-gradient-mesh, .particles, .grid-pattern {
+    display: none !important;
+  }
+  
+  body {
+    background: white;
+  }
+  
+  .prompt-card {
+    break-inside: avoid;
+    border: 1px solid #ccc;
+  }
+}
+
+/* ===== ACCESSIBILITY ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* ===== CUSTOM SCROLLBAR ===== */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-light), var(--primary));
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary), var(--primary-dark));
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) var(--bg-light);
+}
+
+/* ===== AI TOOL LINKS (NEW) ===== */
+.ai-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.9rem;
+  padding: 0.4rem 0;
+  transition: var(--transition);
+}
+
+.ai-link img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.ai-link:hover {
+  color: var(--primary);
+  transform: translateX(5px);
+}
+
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr; /* ✅ 4 columns */
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.footer-column,
+.footer-brand,
+.footer-star {
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-column a {
+  display: block;
+  margin: 6px 0;
+}
+
+/* keep original look */
+.footer-star .notice {
+  font-size: 13px;
+  opacity: 0.8;
+  margin-top: 8px;
+}
+
+/* responsive (same behavior as before) */
+@media (max-width: 900px) {
+  .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+}
+.footer-column a {
+  color: var(--text-dark);       /* black / dark text */
+  text-decoration: none;         /* remove underline */
+  cursor: pointer;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+  color: var(--primary);         /* optional hover color */
+  text-decoration: none;
+}
+/* ============================================
+   FOOTER AI MODELS COLUMN
+   ============================================ */
+
+.footer-ai {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Header (same as StarProjects) */
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #a855f7,
+        #ec4899
+    );
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 0.9rem;
+}
+
+.logo-text {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #ffffff;
+}
+
+/* AI icon grid */
+.footer-ai-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* Individual AI icon */
+.ai-icon {
+    min-width: 48px;
+    height: 36px;
+
+    padding: 0 12px;
+    border-radius: 10px;
+
+    background: #ffffff;
+    color: #475569;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hover */
+.ai-icon:hover {
+    transform: translateY(-3px);
+    box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.14);
+}
+
+
+</style>
+</head>
+
+<body>
+
+<div class="bg-container">
+  <img src="https://images.unsplash.com/photo-1557683316-973673baf926?w=1920&q=80" alt="" class="bg-image" loading="lazy">
+</div>
+<div class="bg-overlay"></div>
+
+<div class="bg-gradient-mesh">
+  <div class="gradient-orb orb-1"></div>
+  <div class="gradient-orb orb-2"></div>
+  <div class="gradient-orb orb-3"></div>
+  <div class="gradient-orb orb-4"></div>
+</div>
+
+<div class="particles">
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<div class="grid-pattern"></div>
+
+<div class="network-status" id="networkStatus">
+  <span>⚡</span>
+  <span id="networkText">You are offline</span>
+</div>
+
+<header class="header" id="header">
+  <div class="header-content">
+    <div class="logo" onclick="goHome()">
+      <div class="logo-icon">PP</div>
+      <span class="logo-text">PromptPro</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#backend" class="nav-link" onclick="smoothScroll(event, 'backend')">Backend</a>
+      <a href="#frontend" class="nav-link" onclick="smoothScroll(event, 'frontend')">Frontend</a>
+<span class="nav-link" style="padding-left:4px; cursor:default;">|</span>
+<a href="https://starklm.netlify.app"
+   class="nav-link"
+   target="_blank"
+   rel="noopener noreferrer">
+  StarkLM
+</a>
+
+      <a href="https://staradmire.netlify.app" 
+   class="nav-link" 
+   target="_blank" 
+   rel="noopener noreferrer">
+  Resources
+</a>
+
+      <button class="nav-btn" onclick="showToast('Welcome to PromptPro! 🎉', 'success')">Get Started</button>
+    </nav>
+    <button class="mobile-menu-btn" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#backend" class="mobile-nav-link" onclick="mobileNavClick('backend')">⚙️ Backend</a>
+  <a href="#frontend" class="mobile-nav-link" onclick="mobileNavClick('frontend')">🎨 Frontend</a>
+  <a href="#features" class="mobile-nav-link" onclick="mobileNavClick('features')">✨ Features</a>
+  <a href="#" class="mobile-nav-link" onclick="showToast('Coming Soon!', 'info'); toggleMobileMenu();">📚 Resources</a>
+</nav>
+
+<div class="container">
+
+<div id="home">
+  <section class="hero">
+    <div class="hero-badge">
+      <span class="hero-badge-dot"></span>
+    Welcome to Prompts Pages
+    </div>
+    <h1>Master Programming with<br>Expert-Level Prompts</h1>
+    <p>
+      Highly-level programming prompts crafted for understand logics and genrate code base 
+      Perfect for technical interviews, system design, and building production-ready applications at scale.
+    </p>
+    
+    <div class="hero-cta">
+      <button class="btn-primary" onclick="smoothScroll(event, 'backend')">
+        <span>🚀</span> Explore Prompts
+      </button>
+      <a href="https://staradmire.netlify.app"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn-secondary">
+  <span>📖</span> Know About Programing Languages 
+</a>
+<a href="https://starbackend.netlify.app"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn-secondary">
+  <span class="btn-icon">📖</span>
+  Know About Popular Backend Languages
+</a>
+<a href="https://starfrontend.netlify.app"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn-secondary">
+  <span class="btn-icon">📖</span>
+  Know About Popular Frontend Languages
+</a>
+
+
+      </button>
+    </div>
+    
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-number" id="totalPrompts">240+</div>
+        <div class="stat-label">Expert Prompts</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Technologies</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">100%</div>
+        <div class="stat-label">Code Genrating Ready</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-number">Free</div>
+        <div class="stat-label">Open Access</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="backend" class="section">
+    <div class="section-header">
+      <div class="section-icon backend">⚙️</div>
+      <div>
+        <h2 class="section-title">Backend Development</h2>
+        <p class="section-subtitle">Server-side technologies, APIs, and system design</p>
+      </div>
+    </div>
+    
+    <div class="btn-grid">
+      <button class="tech-btn" onclick="go('backend','js')">
+        <div class="tech-icon icon-js">JS</div>
+        <div class="tech-info">
+          <div class="tech-name">JavaScript</div>
+          <div class="tech-count">20 Advanced Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('backend','node')">
+        <div class="tech-icon icon-node">⬢</div>
+        <div class="tech-info">
+          <div class="tech-name">Node.js</div>
+          <div class="tech-count">20 Expert Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('backend','python')">
+        <div class="tech-icon icon-python">🐍</div>
+        <div class="tech-info">
+          <div class="tech-name">Python</div>
+          <div class="tech-count">20 Pro Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('backend','java')">
+        <div class="tech-icon icon-java">☕</div>
+        <div class="tech-info">
+          <div class="tech-name">Java</div>
+          <div class="tech-count">20 Enterprise Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('backend','go')">
+        <div class="tech-icon icon-go">Go</div>
+        <div class="tech-info">
+          <div class="tech-name">Golang</div>
+          <div class="tech-count">20 System Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('backend','rust')">
+        <div class="tech-icon icon-rust">🦀</div>
+        <div class="tech-info">
+          <div class="tech-name">Rust</div>
+          <div class="tech-count">20 Performance Prompts</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <section id="frontend" class="section">
+    <div class="section-header">
+      <div class="section-icon frontend">🎨</div>
+      <div>
+        <h2 class="section-title">Frontend Development</h2>
+        <p class="section-subtitle">UI/UX technologies, frameworks, and modern patterns</p>
+      </div>
+    </div>
+    
+    <div class="btn-grid">
+      <button class="tech-btn" onclick="go('frontend','html')">
+        <div class="tech-icon icon-html">H5</div>
+        <div class="tech-info">
+          <div class="tech-name">HTML5</div>
+          <div class="tech-count">20 Semantic Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('frontend','css')">
+        <div class="tech-icon icon-css">CSS</div>
+        <div class="tech-info">
+          <div class="tech-name">CSS3</div>
+          <div class="tech-count">20 Styling Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('frontend','js')">
+        <div class="tech-icon icon-js">JS</div>
+        <div class="tech-info">
+          <div class="tech-name">JavaScript</div>
+          <div class="tech-count">20 DOM Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('frontend','react')">
+        <div class="tech-icon icon-react">⚛️</div>
+        <div class="tech-info">
+          <div class="tech-name">React</div>
+          <div class="tech-count">20 Component Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('frontend','next')">
+        <div class="tech-icon icon-next">N</div>
+        <div class="tech-info">
+          <div class="tech-name">Next.js</div>
+          <div class="tech-count">20 SSR Prompts</div>
+        </div>
+      </button>
+      
+      <button class="tech-btn" onclick="go('frontend','vue')">
+        <div class="tech-icon icon-vue">V</div>
+        <div class="tech-info">
+          <div class="tech-name">Vue.js</div>
+          <div class="tech-count">20 Reactive Prompts</div>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="section-header">
+      <div class="section-icon" style="background: linear-gradient(135deg, #10b981, #059669); color: white;">✨</div>
+      <div>
+        <h2 class="section-title">Why PromptPro?</h2>
+        <p class="section-subtitle">“Because real developers need clarity, structure, and production-ready thinking — not random prompts.”</p>
+      </div>
+    </div>
+
+      
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3 class="feature-title">Instant Copy</h3>
+        <p class="feature-desc">One-click copy to clipboard. Start learning or building immediately without any friction.</p>
+      </div>
+      
+      <div class="feature-card">
+        <div class="feature-icon">🔄</div>
+        <h3 class="feature-title">Always Updated</h3>
+        <p class="feature-desc">Prompts are continuously updated to reflect the latest best practices and patterns.</p>
+      </div>
+      
+      <div class="feature-card">
+  <div class="feature-icon">🌐</div>
+  <h3 class="feature-title">  OUR STAR PROJECTS </h3>
+  <p class="feature-desc">
+    Explore our live platforms where advanced prompts, real-world projects, and
+    production-ready AI workflows are actively developed and maintained.
+  </p>
+
+  <div style="margin-top: 1rem; display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+    <a href="https://starklm.netlify.app"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-secondary"
+       style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+      🚀 StarkLM
+    </a>
+
+    <a href="https://staradmire.netlify.app"
+       target="_blank"
+       rel="noopener noreferrer"
+       class="btn-secondary"
+       style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+      ⭐ StarAdmire
+      <a href="https://starbackend.netlify.app"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn-secondary"
+   style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+  ️☁️ StarBackend
+</a>
+ <a href="https://starfrontend.netlify.app"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="btn-secondary"
+   style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">
+    🎨 Starfrontend
+</a>
+      
+    </a>
+  </div>
+</div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛜</div>
+        <h3 class="feature-title">Works Offline</h3>
+        <p class="feature-desc">Access your prompts anytime, anywhere. No internet connection required once loaded.</p>
+      </div>
+      
+     
+      
+      <div class="feature-card">
+  <div class="feature-icon">🔒</div>
+  <h3 class="feature-title">Privacy First</h3>
+  <p class="feature-desc">
+    No tracking, no ads, no data collection. Just pure engineering resources.
+    For privacy or contact inquiries, reach us directly.
+  </p>
+
+  <div style="margin-top: 1rem;">
+    <a href="mailto:infernoyt752@gmail.com"
+       class="btn-secondary"
+       style="padding: 0.5rem 1.4rem; font-size: 0.85rem;">
+      📧 Contact Us
+    </a>
+  </div>
+</div>
+
+  </section>
+</div>
+
+<div id="prompts" class="hidden prompts-page">
+  <div class="prompts-header">
+    <div class="prompts-icon" id="promptIcon"></div>
+    <div class="prompts-title-group">
+      <h1 id="title"></h1>
+      <span class="prompts-tag" id="tag">
+        <span>⭐</span>
+        <span id="tagText"></span>
+      </span>
+    </div>
+  </div>
+  
+  <div class="prompts-meta">
+    <div class="meta-item">
+      <span class="meta-icon">📝</span>
+      <span id="promptCount">20 Prompts</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-icon">⏱️</span>
+      <span>Industry Level</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-icon">🎯</span>
+      <span>Production Ready</span>
+    </div>
+    <div class="meta-item">
+      <span class="meta-icon">📋</span>
+      <span>Click to Copy</span>
+    </div>
+  </div>
+  
+  <div class="prompts-grid" id="promptList"></div>
+  
+  <button class="back-btn" onclick="goHome()">
+    <span class="arrow">←</span>
+    Back to All Technologies
+  </button>
+</div>
+<div class="footer-content">
+
+  <!-- COLUMN 1 -->
+  <div class="footer-brand">
+    <div class="footer-logo" onclick="goHome()">
+      <div class="footer-logo-icon">PP</div>
+      <span class="logo-text">PromptPro</span>
+    </div>
+    <p>
+      It builds for the Beginners who was not knowing the basics of frontend and
+      backend. We add prompts for backend and open source GitHub projects that
+      help programmers build, generate & deploy their projects.
+    </p>
+  </div>
+
+  <!-- COLUMN 2 -->
+  <div class="footer-column">
+    <h4>Backend</h4>
+    <a href="#" onclick="go('backend','js'); return false;">JavaScript</a>
+    <a href="#" onclick="go('backend','node'); return false;">Node.js</a>
+    <a href="#" onclick="go('backend','python'); return false;">Python</a>
+    <a href="#" onclick="go('backend','java'); return false;">Java</a>
+    <a href="#" onclick="go('backend','go'); return false;">Go</a>
+    <a href="#" onclick="go('backend','rust'); return false;">Rust</a>
+  </div>
+
+  <!-- COLUMN 3 -->
+  <div class="footer-column">
+    <h4>Frontend</h4>
+    <a href="#" onclick="go('frontend','html'); return false;">HTML5</a>
+    <a href="#" onclick="go('frontend','css'); return false;">CSS3</a>
+    <a href="#" onclick="go('frontend','js'); return false;">JavaScript</a>
+    <a href="#" onclick="go('frontend','react'); return false;">React</a>
+    <a href="#" onclick="go('frontend','next'); return false;">Next.js</a>
+    <a href="#" onclick="go('frontend','vue'); return false;">Vue.js</a>
+  </div>
+
+  <!-- COLUMN 4 -->
+  <div class="footer-column footer-star">
+    <div class="footer-logo">
+      <div class="footer-logo-icon">SP</div>
+      <span class="logo-text">StarPromptPro ❣️</span>
+    </div>
+    <p class="notice">
+      NOTICE → All new website updates are available ♥  
+      at our Star Projects sidebar & Privacy sidebar
+    </p>
+  </div>
+<!-- COLUMN 5 -->
+  <div class="footer-column footer-star">
+    <div class="footer-logo">
+      <div class="footer-logo-icon">🤖</div>
+      <span class="logo-text"> AI Models  ❣️ </span>
+    </div>
+    <div class="footer-ai-icons">
+        <a href="https://chat.openai.com" target="_blank" class="ai-icon" title="ChatGPT">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/openai.svg" alt="ChatGPT">
+        </a>
+
+        <a href="https://www.perplexity.ai" target="_blank" class="ai-icon" title="Perplexity">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/perplexity.svg" alt="Perplexity">
+        </a>
+
+        <a href="https://gemini.google.com" target="_blank" class="ai-icon" title="Gemini">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/google.svg" alt="Gemini">
+        </a>
+
+        <a href="https://www.meta.ai" target="_blank" class="ai-icon" title="Meta AI">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/meta.svg" alt="Meta AI">
+        </a>
+
+        <a href="https://claude.ai" target="_blank" class="ai-icon" title="Claude">
+            <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/anthropic.svg" alt="Claude">
+        </a>
+    </div>
+</div>
+<script>
+// ===== COMPREHENSIVE DATA =====
+const data = {
+  backend: {
+    js: {
+      title: "JavaScript Backend (Advanced)",
+      tag: "COMPANY-GRADE",
+      icon: "JS",
+      iconClass: "icon-js",
+     prompts: [
+  "Design a backend architecture that cleanly separates controllers, services, domain logic, and infrastructure layers using dependency inversion principles",
+
+  "Implement a secure API authentication system supporting API keys, JWT, and service-to-service tokens with rotation and revocation",
+
+  "Build a request validation pipeline using schema-based validation with centralized error aggregation and consistent client responses",
+
+  "Design a backend authorization model using policy-based access control (PBAC) with runtime policy evaluation",
+
+  "Implement safe retry mechanisms for external API calls using idempotency, exponential backoff, and timeout coordination",
+
+  "Design a backend logging strategy using correlation IDs to trace requests across services and asynchronous workflows",
+
+  "Build a resilient database access layer with transaction management, retries on transient failures, and connection pooling",
+
+  "Implement a soft-delete strategy with data recovery support, audit trails, and query-level filtering",
+
+  "Design a background job processing system with prioritization, retries, dead-letter handling, and observability",
+
+  "Implement secure file upload handling with streaming, validation, size limits, and storage abstraction",
+
+  "Design API response contracts that remain backward-compatible while allowing controlled schema evolution",
+
+  "Build a centralized configuration management system using environment-based overrides and runtime validation",
+
+  "Implement graceful shutdown handling to safely drain in-flight requests and background tasks",
+
+  "Design a caching strategy that balances freshness and performance using cache-aside and write-through patterns",
+
+  "Implement request throttling and abuse detection mechanisms based on user behavior and IP reputation",
+
+  "Design a backend health monitoring system with readiness, liveness, and dependency health checks",
+
+  "Build an event-driven backend flow using message queues to decouple services and improve scalability",
+
+  "Implement structured error propagation that preserves internal diagnostics while exposing safe client errors",
+
+  "Design backend services to be fully testable with isolated unit tests, integration tests, and contract tests",
+
+  "Refactor an existing monolithic JavaScript backend into modular, independently deployable components"
+]
+
+    },
+   node: {
+  title: "Node.js Enterprise",
+  tag: "NODE.JS EXPERT",
+  icon: "⬢",
+  iconClass: "icon-node",
+  prompts: [
+    "Design an enterprise-grade Node.js backend architecture separating API, domain, and infrastructure layers using clean architecture principles",
+
+    "Implement a secure authentication system supporting JWT, OAuth2, and service-to-service tokens with rotation and revocation",
+
+    "Build a request validation framework using Zod or Joi with centralized error handling and consistent API responses",
+
+    "Design an authorization system using policy-based access control with dynamic permission evaluation",
+
+    "Implement resilient outbound HTTP communication using retries, exponential backoff, circuit breakers, and timeout control",
+
+    "Design structured logging with correlation IDs to trace requests across asynchronous and distributed Node.js services",
+
+    "Build a scalable database access layer with connection pooling, transaction boundaries, and retry handling for transient failures",
+
+    "Implement background job processing using queues with prioritization, retries, dead-letter handling, and monitoring",
+
+    "Design a secure file upload pipeline with streaming, validation, size limits, and cloud storage abstraction",
+
+    "Implement real-time communication using WebSockets with authentication, room isolation, and horizontal scaling support",
+
+    "Design a configuration management strategy using environment-based overrides and runtime validation",
+
+    "Build API versioning and deprecation workflows that preserve backward compatibility and client stability",
+
+    "Implement graceful shutdown handling to drain in-flight requests and safely stop background workers",
+
+    "Design a caching strategy using Redis and in-memory caches with TTL control and invalidation policies",
+
+    "Implement request throttling and abuse prevention using IP reputation and behavioral analysis",
+
+    "Design health check endpoints supporting readiness, liveness, and dependency monitoring",
+
+    "Build an event-driven system using message queues to decouple services and improve scalability",
+
+    "Implement centralized error propagation that preserves internal diagnostics while exposing safe client errors",
+
+    "Design Node.js services to be fully testable using unit tests, integration tests, and contract tests",
+
+    "Refactor a legacy Node.js backend into modular, maintainable, and independently deployable components"
+  ]
+},
+    python: {
+  title: "Python Backend",
+  tag: "PYTHON PRO",
+  icon: "🐍",
+  iconClass: "icon-python",
+  prompts: [
+    "Design a production-ready Python backend architecture separating API, domain, and infrastructure layers using clean architecture principles",
+
+    "Build an async-first REST API using FastAPI with dependency injection, request validation, and OpenAPI schema control",
+
+    "Implement secure authentication supporting JWT, OAuth2 flows, service accounts, and token rotation",
+
+    "Design an authorization system using role-based and policy-based access control with audit logging",
+
+    "Implement background task processing using Celery or Dramatiq with retries, dead-letter queues, and observability",
+
+    "Design async database access using SQLAlchemy 2.0 with connection pooling, transactions, and fault tolerance",
+
+    "Implement centralized exception handling with structured error responses and internal diagnostics",
+
+    "Build a scalable caching layer using Redis with TTL control, cache invalidation, and cache-aside patterns",
+
+    "Design API rate limiting and abuse prevention using Redis with adaptive throttling strategies",
+
+    "Implement WebSocket or SSE-based real-time features with connection lifecycle management",
+
+    "Design secure file upload and processing pipelines with streaming, validation, and cloud storage abstraction",
+
+    "Implement structured logging and distributed tracing using OpenTelemetry and correlation IDs",
+
+    "Design health check and readiness endpoints for containerized Python services",
+
+    "Implement API versioning and backward compatibility strategies with controlled deprecation",
+
+    "Build data export pipelines supporting large datasets with streaming CSV, Excel, and JSON formats",
+
+    "Design an event-driven architecture using message brokers to decouple services and improve scalability",
+
+    "Implement feature flag systems enabling gradual rollouts, A/B testing, and kill switches",
+
+    "Design Python services for high testability using unit, integration, and contract testing",
+
+    "Implement secure secrets and configuration management using environment isolation and validation",
+
+    "Refactor a legacy Python backend into a modular, async-capable, and maintainable codebase"
+  ]
+},
+    java: {
+  title: "Java Enterprise",
+  tag: "ENTERPRISE GRADE",
+  icon: "☕",
+  iconClass: "icon-java",
+  prompts: [
+    "Design a clean, layered Java backend architecture separating API, domain, and infrastructure using Spring Boot best practices",
+
+    "Build a production-ready Spring Boot 3 REST service with global exception handling, validation, and standardized API responses",
+
+    "Implement secure authentication using Spring Security with OAuth2, JWT, refresh tokens, and token rotation",
+
+    "Design fine-grained authorization using role-based and policy-based access control with method-level security",
+
+    "Build resilient microservices using Resilience4j for circuit breakers, retries, rate limiting, and fallbacks",
+
+    "Design database access using JPA and Hibernate with transaction management, lazy loading control, and performance tuning",
+
+    "Implement reactive APIs using Spring WebFlux with non-blocking I/O and backpressure handling",
+
+    "Design event-driven services using Kafka with reliable message processing and failure recovery",
+
+    "Implement distributed caching using Redis with Spring Cache abstraction and eviction strategies",
+
+    "Design API gateway functionality using Spring Cloud Gateway with routing, filtering, and rate limiting",
+
+    "Implement centralized configuration management using Spring Cloud Config with encrypted properties",
+
+    "Design service discovery and load balancing using Consul or Eureka with health checks",
+
+    "Implement structured logging and distributed tracing using Micrometer and OpenTelemetry",
+
+    "Design database migration strategies using Flyway or Liquibase with rollback safety",
+
+    "Build background and batch processing pipelines using Spring Batch with restartability and fault tolerance",
+
+    "Design multi-tenant architectures using schema-based or database-based isolation strategies",
+
+    "Implement GraphQL APIs using Spring GraphQL with DataLoader and subscription support",
+
+    "Design integration and contract testing using Testcontainers, MockMvc, and WireMock",
+
+    "Adopt modern concurrency using virtual threads (Java 21) for scalable I/O-heavy workloads",
+
+    "Refactor a legacy Java monolith into modular, testable, and cloud-ready microservices"
+  ]
+},
+    go: {
+  title: "Go Systems",
+  tag: "SYSTEMS PROGRAMMING",
+  icon: "Go",
+  iconClass: "icon-go",
+  prompts: [
+    "Design a clean Go backend architecture using layered packages, clear boundaries, and dependency inversion",
+
+    "Build a high-performance HTTP API using net/http or Gin with middleware chaining, validation, and graceful shutdown",
+
+    "Implement concurrency patterns using goroutines, channels, worker pools, and context cancellation",
+
+    "Design a robust request lifecycle using context propagation, timeouts, and structured error handling",
+
+    "Build secure authentication middleware using JWT with token validation, refresh strategies, and RBAC integration",
+
+    "Design database access using sqlx or GORM with connection pooling, transactions, and query performance optimization",
+
+    "Implement distributed rate limiting using Redis with token bucket or sliding window algorithms",
+
+    "Design gRPC services using Protocol Buffers with unary and streaming RPCs, interceptors, and health checks",
+
+    "Implement structured logging using zap or zerolog with correlation IDs and JSON log output",
+
+    "Design centralized configuration management using Viper with environment-based overrides and validation",
+
+    "Implement in-memory and distributed caching strategies with TTLs, eviction policies, and cache consistency",
+
+    "Build background job processing systems using Asynq or custom workers with retries and scheduling",
+
+    "Design microservice-to-microservice communication with service discovery and client-side load balancing",
+
+    "Implement WebSocket services for real-time features with connection lifecycle management and broadcasting",
+
+    "Design database migration workflows using golang-migrate with rollback safety and version tracking",
+
+    "Implement comprehensive testing using table-driven tests, mocks, and integration testing patterns",
+
+    "Design health check and readiness endpoints for containerized Go services",
+
+    "Build CLI tools using Cobra with subcommands, flags, configuration files, and shell completion",
+
+    "Implement observability using OpenTelemetry for tracing, metrics, and distributed diagnostics",
+
+    "Refactor a legacy Go codebase into a modular, testable, and production-ready system"
+  ]
+},
+    rust: {
+  title: "Rust Performance",
+  tag: "HIGH PERFORMANCE",
+  icon: "𝓡",
+  iconClass: "icon-rust",
+  prompts: [
+    "Design a clean Rust backend architecture separating core domain logic, infrastructure, and application layers",
+
+    "Build a high-performance async web server using Axum or Actix with middleware, extractors, and shared state",
+
+    "Implement safe concurrency using Arc, Mutex, RwLock, and channels with deadlock avoidance strategies",
+
+    "Design async request handling using Tokio with structured task management and graceful shutdown",
+
+    "Build secure authentication using JWT with token validation, claims management, and key rotation",
+
+    "Design a database access layer using SQLx with compile-time query checking and connection pooling",
+
+    "Implement resilient async HTTP clients using reqwest with retries, timeouts, and backoff strategies",
+
+    "Design robust error handling using thiserror and anyhow with clear propagation and diagnostics",
+
+    "Build high-performance serialization pipelines using Serde with zero-copy deserialization where possible",
+
+    "Implement real-time WebSocket services using tokio-tungstenite with connection lifecycle control",
+
+    "Design memory-efficient data structures minimizing allocations using Cow, slices, and borrowing",
+
+    "Build CLI tools using clap with derive macros, subcommands, and configuration integration",
+
+    "Design async background workers using Tokio tasks with cancellation, retries, and supervision",
+
+    "Implement gRPC services using tonic with streaming support and interceptors",
+
+    "Design configuration management using layered sources with config-rs and type-safe validation",
+
+    "Implement comprehensive testing using unit tests, integration tests, and property-based testing",
+
+    "Design structured logging and tracing using the tracing ecosystem with async context propagation",
+
+    "Implement database migration workflows using sqlx or refinery with version tracking",
+
+    "Design zero-copy binary parsers using nom or pest for high-throughput protocols",
+
+    "Refactor a legacy Rust codebase into a modular, testable, and performance-optimized system"
+  ]
+}
+},
+  frontend: {
+    html: {
+  title: "HTML5 Semantic",
+  tag: "ACCESSIBILITY FIRST",
+  icon: "H5",
+  iconClass: "icon-html",
+  prompts: [
+    "Design a fully semantic HTML5 page structure using header, main, section, article, aside, and footer with correct heading hierarchy",
+    "Build an accessibility-first layout ensuring proper tab order, focus management, and screen reader compatibility",
+    "Create SEO-optimized HTML documents using meta tags, canonical URLs, Open Graph data, and structured metadata",
+    "Design accessible navigation menus with semantic lists, skip links, keyboard navigation, and ARIA enhancements",
+    "Build accessible and semantic forms using label associations, fieldsets, legends, validation states, and error messaging",
+    "Implement responsive image strategies using picture, srcset, sizes, and modern formats like WebP and AVIF",
+    "Design semantic tables with thead, tbody, th scope attributes, captions, and screen-reader friendly structures",
+    "Build accessible modal dialogs using proper role attributes, focus trapping, and keyboard dismissal",
+    "Design multi-step forms with semantic progress indicators, persistent state, and accessible transitions",
+    "Implement structured data using JSON-LD for articles, products, FAQs, breadcrumbs, and organization schemas",
+    "Create accessible accordion components using semantic HTML elements and ARIA-expanded states",
+    "Design tabbed interfaces using ARIA tablist roles with keyboard navigation and content visibility control",
+    "Build email-compatible HTML templates using inline styles, table layouts, and client-safe fallbacks",
+    "Design print-friendly HTML layouts using media-specific structure and page-break-friendly markup",
+    "Implement lazy-loading strategies using native loading attributes and semantic placeholders",
+    "Create accessible tooltips and popovers using aria-describedby and keyboard-triggered interactions",
+    "Design semantic article content using figure, figcaption, time, address, and meaningful content grouping",
+    "Build offline-capable HTML foundations prepared for Progressive Web App integration",
+    "Implement breadcrumb navigation using semantic markup and structured schema data",
+    "Refactor non-semantic legacy HTML into clean, accessible, SEO-friendly semantic markup"
+  ]
+},
+    css: {
+  title: "CSS3 Modern",
+  tag: "ADVANCED STYLING",
+  icon: "CSS",
+  iconClass: "icon-css",
+  prompts: [
+    "Design responsive layouts using CSS Grid with named areas, auto-fit, minmax(), implicit tracks, and subgrid alignment",
+    "Implement a scalable dark mode system using CSS custom properties and prefers-color-scheme with smooth transitions",
+    "Build complex animations using @keyframes, cubic-bezier timing functions, staggered delays, and GPU-accelerated transforms",
+    "Create glassmorphism UI components using backdrop-filter, layered gradients, blur effects, and graceful fallbacks",
+    "Design fluid typography systems using clamp(), viewport units, CSS locks, and responsive line-height scaling",
+    "Implement advanced hover and interaction effects using pseudo-elements, transforms, perspective, and compositing",
+    "Build CSS-only interactive components such as accordions, tabs, and modals using :checked and :target selectors",
+    "Customize scrollbars using ::-webkit-scrollbar and Firefox scrollbar-color and scrollbar-width properties",
+    "Design maintainable CSS architecture using BEM, utility classes, component composition, and custom properties",
+    "Implement container queries using @container for truly component-driven responsive design",
+    "Create advanced gradient systems using linear, radial, conic, repeating gradients, and animated backgrounds",
+    "Design neumorphism interfaces with layered shadows, depth control, accessibility contrast, and dark mode support",
+    "Build masonry-style layouts using CSS Grid auto-placement, dense packing, and variable card spans",
+    "Design skeleton loading screens with shimmer animations, placeholders, and responsive alignment",
+    "Build responsive card layouts using aspect-ratio, object-fit, consistent spacing, and hover transformations",
+    "Implement scalable theming systems using CSS variables with fallbacks, runtime switching, and scoped overrides",
+    "Design accessible focus styles using :focus-visible with keyboard-only navigation support",
+    "Create print-friendly stylesheets using @media print, page-break rules, and typography optimization",
+    "Implement modern CSS reset and normalization strategies for consistent cross-browser defaults",
+    "Design motion-safe navigation and UI animations using transform-based transitions and prefers-reduced-motion"
+  ]
+},
+   js: {
+  title: "Frontend JavaScript",
+  tag: "DOM & LOGIC",
+  icon: "JS",
+  iconClass: "icon-js",
+  prompts: [
+    "Design a scalable frontend architecture using modular JavaScript, clear separation of concerns, and predictable data flow",
+    "Implement robust DOM manipulation using event delegation, mutation safety, and memory leak prevention",
+    "Build a client-side routing system using the History API with dynamic rendering and scroll restoration",
+    "Design lightweight state management using immutable updates, observers, and unidirectional data flow",
+    "Implement debouncing and throttling utilities with configurable timing and leading or trailing execution",
+    "Build accessible form validation systems with real-time feedback and asynchronous validation support",
+    "Design a resilient clipboard copy utility with permission checks, fallbacks, and user feedback",
+    "Implement lazy-loaded JavaScript modules using dynamic imports and runtime performance tracking",
+    "Build offline-first web applications using IndexedDB, service workers, and background synchronization",
+    "Design a custom event bus using publish and subscribe patterns with scoped listeners",
+    "Implement secure frontend storage strategies using sessionStorage, localStorage, and data protection techniques",
+    "Build animation controllers using requestAnimationFrame with pause, resume, and lifecycle control",
+    "Implement accessible drag-and-drop interactions supporting keyboard, mouse, and touch inputs",
+    "Design global error handling for frontend runtime exceptions with graceful recovery paths",
+    "Synchronize responsive UI state across components without relying on external frameworks",
+    "Implement Intersection Observer patterns for lazy loading, visibility tracking, and scroll-based animations",
+    "Design client-side caching strategies with TTLs, versioning, and invalidation logic",
+    "Build advanced keyboard navigation systems with focus management and shortcut handling",
+    "Implement programmatic accessibility audits and runtime accessibility checks",
+    "Design frontend performance monitoring using Web Vitals, custom metrics, and reporting pipelines"
+  ]
+},
+    react: {
+  title: "React Advanced",
+  tag: "COMPONENT ARCHITECTURE",
+  icon: "⚛️",
+  iconClass: "icon-react",
+  prompts: [
+    "Design scalable React applications using component composition, container patterns, and clear ownership boundaries",
+    "Implement compound component patterns to build flexible and reusable UI systems",
+    "Design global state management using Context API with selectors, memoization, and minimal re-renders",
+    "Build robust custom hooks for data fetching with caching, retries, cancellation, and error handling",
+    "Implement error boundaries with graceful fallback UIs and automated recovery strategies",
+    "Optimize React performance using useMemo, useCallback, React.memo, and render profiling",
+    "Design controlled and uncontrolled form systems with validation and accessibility support",
+    "Build protected routing systems using React Router with role-based access and lazy loading",
+    "Design SSR-safe React components with hydration consistency and client-only boundaries",
+    "Build accessible React components following WCAG guidelines and proper ARIA usage",
+    "Implement scalable theming systems using CSS variables, Context, and design tokens",
+    "Design drag-and-drop interactions with keyboard accessibility and pointer support",
+    "Build animation systems using Framer Motion or React Transition Group with layout awareness",
+    "Design data-heavy tables using virtualization, sorting, pagination, and memoization",
+    "Build reusable modal and overlay systems using React Portals and focus management",
+    "Implement frontend error logging and monitoring integrations for React applications",
+    "Design feature flag systems with conditional rendering and runtime configuration",
+    "Build multi-step workflows and forms with persistent state and navigation control",
+    "Design memoized selectors for derived state and performance optimization",
+    "Profile and optimize React applications using React DevTools and performance metrics"
+  ]
+},
+   next: {
+  title: "Next.js Fullstack",
+  tag: "SSR & SSG",
+  icon: "N",
+  iconClass: "icon-next",
+  prompts: [
+    "Design a Next.js application using the App Router with clear separation of server and client components",
+    "Implement data fetching strategies using Server Actions with caching and revalidation control",
+    "Build secure authentication systems using NextAuth and middleware-based route protection",
+    "Design SEO-first pages using the metadata API and dynamic Open Graph image generation",
+    "Implement Incremental Static Regeneration with on-demand revalidation strategies",
+    "Build API routes using Edge and Node runtimes with middleware integration",
+    "Design global error handling using error.js, not-found.js, and route-level boundaries",
+    "Implement secure and scalable file uploads using Server Actions and storage providers",
+    "Optimize performance using dynamic imports, code splitting, and Next.js image optimization",
+    "Design scalable layout systems using nested layouts, slots, and shared UI boundaries",
+    "Implement internationalization using Next.js routing, middleware, and locale detection",
+    "Build analytics and event tracking using server-side instrumentation and middleware",
+    "Design and enforce security headers using middleware and best security practices",
+    "Implement streaming user interfaces using React Suspense and server components",
+    "Integrate headless CMS platforms using API-driven content rendering strategies",
+    "Design monorepo architectures with Next.js supporting shared packages and tooling",
+    "Implement preview and draft modes for content editors and CMS workflows",
+    "Build role-based access control systems using middleware and session validation",
+    "Design caching strategies for static, dynamic, and user-specific content",
+    "Prepare Next.js applications for production deployment with performance and reliability best practices"
+  ]
+},
+vue: {
+  title: "Vue.js Advanced",
+  tag: "REACTIVE SYSTEMS",
+  icon: "V",
+  iconClass: "icon-vue",
+  prompts: [
+    "Design scalable Vue 3 applications using the Composition API and reusable composables",
+    "Implement centralized state management using Pinia with persistence and modular stores",
+    "Build reactive form systems with validation, computed properties, and accessibility support",
+    "Design component communication patterns using props, emits, and provide or inject",
+    "Implement client-side routing using Vue Router with guards and lazy-loaded views",
+    "Build asynchronous data fetching layers with error handling and loading states",
+    "Design flexible slot-based component architectures for reusable UI composition",
+    "Implement animations and transitions using the Vue Transition and TransitionGroup APIs",
+    "Build SSR-ready Vue applications following Nuxt architecture principles",
+    "Design accessibility-first Vue components adhering to WCAG standards",
+    "Implement advanced watchers for complex reactive state dependencies",
+    "Build high-performance table components with sorting, pagination, and virtualization",
+    "Design theming systems using CSS variables and runtime configuration",
+    "Implement lazy loading for routes and components to optimize performance",
+    "Build reusable and versioned UI library components for large-scale applications",
+    "Design comprehensive testing strategies using Vue Test Utils and unit testing",
+    "Optimize Vue application performance using computed caching and rendering analysis",
+    "Build modal and overlay systems with focus management and accessibility support",
+    "Design global error handling and fallback user interfaces",
+    "Optimize Vue production builds with code splitting, tree shaking, and bundler configuration"
+  ]
+}
+
+  }
+};
+
+// ===== CORE LOGIC =====
+function go(category, tech) {
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("prompts").classList.remove("hidden");
+
+  const techData = data[category][tech];
+  document.getElementById("title").textContent = techData.title;
+  document.getElementById("tagText").textContent = techData.tag;
+  document.getElementById("promptIcon").textContent = techData.icon;
+  document.getElementById("promptIcon").className = `prompts-icon ${techData.iconClass}`;
+  document.getElementById("promptCount").textContent = `${techData.prompts.length} Prompts`;
+
+  const list = document.getElementById("promptList");
+  list.innerHTML = "";
+
+  techData.prompts.forEach((text, i) => {
+    const card = document.createElement("div");
+    card.className = "prompt-card";
+    card.dataset.number = i + 1;
+    card.innerHTML = `
+      <div class="prompt-text">${text}</div>
+      <div class="copy-icon">📋</div>
+    `;
+    card.onclick = () => copyPrompt(text, card);
+    list.appendChild(card);
+  });
+
+  scrollToTop();
+}
+
+function goHome() {
+  document.getElementById("home").classList.remove("hidden");
+  document.getElementById("prompts").classList.add("hidden");
+}
+
+/** * Bulletproof Copy Function 
+ * Works across modern browsers and older mobile browsers
+ */
+function copyPrompt(text, card) {
+  // Try Modern API
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => {
+      handleCopySuccess(card);
+    }).catch(err => {
+      // Fallback if permission is denied
+      fallbackCopy(text, card);
+    });
+  } else {
+    // Old school fallback
+    fallbackCopy(text, card);
+  }
+}
+
+// Fallback method using a temporary textarea
+function fallbackCopy(text, card) {
+  const textArea = document.createElement("textarea");
+  textArea.value = text;
+  textArea.style.position = "fixed";
+  textArea.style.left = "-9999px";
+  textArea.style.top = "0";
+  document.body.appendChild(textArea);
+  textArea.focus();
+  textArea.select();
+  try {
+    document.execCommand('copy');
+    handleCopySuccess(card);
+  } catch (err) {
+    showToast("Failed to copy", "error");
+  }
+  document.body.removeChild(textArea);
+}
+
+function handleCopySuccess(card) {
+  card.classList.add("copied");
+  showToast("Prompt copied!", "success");
+  setTimeout(() => card.classList.remove("copied"), 1000);
+}
+
+function showToast(message, type) {
+  const toast = document.getElementById("toast");
+  toast.textContent = message;
+  toast.className = `toast show ${type || ""}`;
+  setTimeout(() => toast.classList.remove("show"), 2500);
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function smoothScroll(e, id) {
+  e.preventDefault();
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+function toggleMobileMenu() {
+  document.getElementById("mobileNav").classList.toggle("active");
+}
+
+function mobileNavClick(id) {
+  toggleMobileMenu();
+  document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+window.addEventListener("scroll", () => {
+  document.getElementById("scrollTop").classList.toggle("visible", window.scrollY > 300);
+});
+
+window.addEventListener("offline", () => {
+  document.getElementById("networkStatus").className = "network-status offline";
+});
+
+window.addEventListener("online", () => {
+  const status = document.getElementById("networkStatus");
+  status.className = "network-status online";
+  document.getElementById("networkText").textContent = "Back online";
+});
+</script>
+</body>
+</html>
